@@ -1,2 +1,14 @@
-# triageboard
-Ticket tracker with an AI triage agent that proposes priorities and assignees for human approval. Built with Node.js, TypeScript, PostgreSQL and React, with an automated daily digest script. Project demonstrating end-to-end delivery.
+# TriageBoard
+
+A ticket tracker with an AI triage agent. The agent suggests a priority and an assignee for each new ticket, and a person approves or rejects every suggestion before anything changes.
+
+## Tech stack
+
+- Back end: Node.js
+- Database: PostgreSQL
+- Front end: React
+- Language: TypeScript
+
+## Status
+
+In progress. Only the repository has been created so far.
