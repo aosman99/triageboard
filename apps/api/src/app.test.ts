@@ -2,7 +2,7 @@ import { describe, it, expect, afterAll } from "vitest";
 import request from "supertest";
 import { app } from "./app";
 import { pool } from "./db";
-import { array } from "node:stream/iter";
+
 
 describe("GET /health", () => {
   it("returns 200 and status ok", async () => {
@@ -13,6 +13,7 @@ describe("GET /health", () => {
   });
 });
 
+
 describe("GET /tickets", () => {
   it("returns 200 and an array", async () => {
     const res = await request(app).get("/tickets");
@@ -21,6 +22,28 @@ describe("GET /tickets", () => {
     expect(Array.isArray(res.body)).toBe(true);
   });
 });
+
+
+describe("POST /tickets", () => {
+  it("creates a ticket and returns 201", async () => {
+    const res = await request(app)
+      .post("/tickets")
+      .send({ title: "Test ticket", description: "Made by a test" });
+
+    expect(res.status).toBe(201);
+    expect(res.body.title).toBe("Test ticket");
+    expect(res.body.status).toBe("open");
+  });
+
+  it("returns 400 when title is missing", async () => {
+    const res = await request(app)
+      .post("/tickets")
+      .send({ description: "no title" });
+
+    expect(res.status).toBe(400);
+  });
+});
+
 
 afterAll(async () => {
   await pool.end();
