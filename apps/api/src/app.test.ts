@@ -45,6 +45,37 @@ describe("POST /tickets", () => {
 });
 
 
+describe("PATCH /tickets/:id/status", () => {
+  it("updates the status of a ticket", async () => {
+    const created = await request(app)
+      .post("/tickets")
+      .send({ title: "Ticket to update" });
+
+    const res = await request(app)
+      .patch(`/tickets/${created.body.id}/status`)
+      .send({ status: "done" });
+
+    expect(res.status).toBe(200);
+    expect(res.body.status).toBe("done");
+  });
+
+  it("returns 400 for an invalid status", async () => {
+    const res = await request(app)
+      .patch("/tickets/1/status")
+      .send({ status: "banana" });
+
+    expect(res.status).toBe(400);
+  });
+
+  it("returns 404 when the ticket does not exist", async () => {
+    const res = await request(app)
+      .patch("/tickets/999999/status")
+      .send({ status: "done" });
+
+    expect(res.status).toBe(404);
+  });
+});
+
 afterAll(async () => {
   await pool.end();
 });

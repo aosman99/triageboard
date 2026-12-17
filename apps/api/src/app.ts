@@ -32,3 +32,25 @@ app.post("/tickets", async (req, res) => {
   res.status(201).json(result.rows[0]);
 });
 
+
+app.patch("/tickets/:id/status", async (req, res) => {
+  const id = Number(req.params.id);
+  const { status } = req.body;
+
+  if (!["open", "in_progress", "done"].includes(status)) {
+    res.status(400).json({ error: "invalid status" });
+    return;
+  }
+
+  const result = await pool.query(
+   "UPDATE tickets SET status = $1 WHERE id = $2 RETURNING *",
+    [status, id]
+  );
+
+  if (result.rows.length === 0) {
+    res.status(404).json({ error: "ticket not found" });
+    return;
+  }
+
+  res.json(result.rows[0]);
+});
